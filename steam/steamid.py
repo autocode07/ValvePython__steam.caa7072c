@@ -317,11 +317,9 @@ def make_steam64(id=0, *args, **kwargs):
 
     accountid = id
     etype = EType.Invalid
-    universe = EUniverse.Invalid
     instance = None
 
     if len(args) == 0 and len(kwargs) == 0:
-        value = str(accountid)
 
         # numeric input
         if value.isdigit():
@@ -329,9 +327,7 @@ def make_steam64(id=0, *args, **kwargs):
 
             # 32 bit account id
             if 0 < value < 2**32:
-                accountid = value
                 etype = EType.Individual
-                universe = EUniverse.Public
             # 64 bit
             elif value < 2**64:
                 accountid = int(value & 0xFFFFFFFF)
@@ -347,11 +343,7 @@ def make_steam64(id=0, *args, **kwargs):
             result = steam2_to_tuple(value) or steam3_to_tuple(value)
 
             if result:
-                (accountid,
-                 etype,
-                 universe,
-                 instance,
-                 ) = result
+                pass
             else:
                 accountid = 0
 
@@ -368,18 +360,12 @@ def make_steam64(id=0, *args, **kwargs):
 
     if len(kwargs) > 0:
         etype = kwargs.get('type', etype)
-        universe = kwargs.get('universe', universe)
         instance = kwargs.get('instance', instance)
 
     etype = (EType(etype)
              if isinstance(etype, (int, EType))
              else EType[etype]
              )
-
-    universe = (EUniverse(universe)
-                if isinstance(universe, (int, EUniverse))
-                else EUniverse[universe]
-                )
 
     if instance is None:
         instance = 1 if etype in (EType.Individual, EType.GameServer) else 0

@@ -63,7 +63,8 @@ class DepotFile(object):
 
         :type: str
         """
-        return self.file_mapping.linktarget.rstrip('\x00 \n\t')
+        """TODO: Implement this function"""
+        pass
 
     @property
     def linktarget(self):
